@@ -6,7 +6,7 @@ import { AirVent, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { BUSINESS, generalWhatsappMessage, whatsappUrl } from '@/lib/business';
 
 export function BrandMark() {
-  return <Link href="/" className="brand" aria-label="Qatar A/C Repair Service home"><span className="brand-icon"><AirVent size={24} strokeWidth={2.2} /></span><span><strong>QATAR A/C</strong><small>REPAIR SERVICE</small></span></Link>;
+  return <Link href="/" className="brand" aria-label="Qatar A/C Repair Service home"><img className="brand-logo" src="/images/qatarac/logo.jpeg" alt="" /><span><strong>QATAR A/C</strong><small>REPAIR SERVICE</small></span></Link>;
 }
 
 export function AnnouncementBar() {
