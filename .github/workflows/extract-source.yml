@@ -1,9 +1,9 @@
 name: Extract website source
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "qatarac.zip"
       - ".github/workflows/extract-source.yml"
 permissions:
   contents: write
