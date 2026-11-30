@@ -1,21 +1,80 @@
-name: Inspect updated photo archive
+name: Apply updated Qatar AC photos
 on:
   push:
     branches: [main]
     paths:
       - Photos updated.zip
       - .github/workflows/apply-photos.yml
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
-  inspect:
+  apply-photos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: List archive filenames
+      - name: Extract updated photos and match them to services
+        shell: bash
         run: |
           set -euo pipefail
-          curl -L --fail --silent --show-error 'https://raw.githubusercontent.com/Setenko/qatarac/main/Photos%20updated.zip' -o /tmp/photos.zip
-          unzip -Z1 /tmp/photos.zip | tee /tmp/files.txt
-          echo '--- ARCHIVE FILENAMES ---'
-          cat /tmp/files.txt
+          curl -L --fail --silent --show-error 'https://raw.githubusercontent.com/Setenko/qatarac/main/Photos%20updated.zip' -o /tmp/photos-updated.zip
+          mkdir -p public/images/qatarac
+          unzip -o /tmp/photos-updated.zip 'Photos/*' -d /tmp/qatarac-updated >/dev/null
+          SRC=/tmp/qatarac-updated/Photos
+          cp "$SRC/Logo.jpeg" public/images/qatarac/logo.jpeg
+          cp "$SRC/Main photo.jpg" public/images/qatarac/main-photo.jpg
+          cp "$SRC/ac cleaning photo.jpg" public/images/qatarac/ac-cleaning-photo.jpg
+          cp "$SRC/deep mainenance.jpg" public/images/qatarac/deep-maintenance.jpg
+          cp "$SRC/fixing ac photo.jpg" public/images/qatarac/fixing-ac-photo.jpg
+          cp "$SRC/ac instalation photo.jpg" public/images/qatarac/ac-installation-photo.jpg
+          cp "$SRC/Photo with ac's in stock 1.jpg" public/images/qatarac/ac-stock-1.jpg
+          cp "$SRC/Photo with ac's in stock 2.jpg" public/images/qatarac/ac-stock-2.jpg
+          cp "$SRC/Photo with ac's in stock 3.jpg" public/images/qatarac/ac-stock-3.jpg
+          cp "$SRC/maintenance of the ac block.jpg" public/images/qatarac/ac-block-maintenance.jpg
+          cp "$SRC/ac fixing.jpg" public/images/qatarac/ac-fixing.jpg
+          cp "$SRC/filling up ac refrigirant photo jpg.jpg" public/images/qatarac/refrigerant-filling.jpg
+          cp "$SRC/ac instalment photo 1.jpg" public/images/qatarac/ac-installation-detail.jpg
+          cp "$SRC/Cleaning photo.jpg" public/images/qatarac/ac-cleaning-detail.jpg
+          cp "$SRC/ac cleaning.jpg" public/images/qatarac/ac-cleaning-unit.jpg
+          cp "$SRC/Photo showcasing a newly unpacked ac.jpg" public/images/qatarac/new-ac-unit.jpg
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('lib/business.ts')
+          s = p.read_text()
+          assignments = {
+              'ac-repair': ('/images/qatarac/fixing-ac-photo.jpg', 'Technician repairing an air-conditioning unit'),
+              'ac-cleaning': ('/images/qatarac/ac-cleaning-photo.jpg', 'Technician cleaning an air-conditioning unit'),
+              'ac-maintenance': ('/images/qatarac/deep-maintenance.jpg', 'Technician carrying out deep air-conditioning maintenance'),
+              'ac-gas-filling': ('/images/qatarac/refrigerant-filling.jpg', 'Technician filling an AC system with refrigerant'),
+              'capacitor-replacement': ('/images/qatarac/ac-fixing.jpg', 'Technician working on an air-conditioning component'),
+              'compressor-replacement': ('/images/qatarac/ac-block-maintenance.jpg', 'Technician maintaining an air-conditioning outdoor unit'),
+              'duct-ac-servicing': ('/images/qatarac/ac-installation-detail.jpg', 'Air-conditioning installation and servicing work'),
+              'split-ac-servicing': ('/images/qatarac/ac-installation-photo.jpg', 'New split air-conditioning installation'),
+              'window-ac-servicing': ('/images/qatarac/ac-cleaning-detail.jpg', 'Air-conditioning unit cleaning service'),
+          }
+          for slug, (image, alt) in assignments.items():
+              pattern = r"(slug: '" + re.escape(slug) + r"'[\s\S]*?image: ')[^']+(', imageAlt: ')[^']+(')"
+              s, count = re.subn(pattern, lambda m: m.group(1) + image + m.group(2) + alt + m.group(3), s, count=1)
+              if count != 1:
+                  raise SystemExit(f'Could not update exactly one service image for {slug}: {count}')
+          p.write_text(s)
+          p = Path('app/page.tsx')
+          s = p.read_text().replace("url('/manus-storage/public/async-images/kvkXDauGFwx1nuHAf1wCkw/image-1.webp')", "url('/images/qatarac/main-photo.jpg')")
+          p.write_text(s)
+          p = Path('components/SiteChrome.tsx')
+          s = p.read_text().replace('<span className="brand-icon"><AirVent size={24} strokeWidth={2.2} /></span>', '<img className="brand-logo" src="/images/qatarac/logo.jpeg" alt="Qatar A/C Repair Service" />')
+          p.write_text(s)
+          p = Path('app/globals.css')
+          s = p.read_text()
+          if '.brand-logo' not in s:
+              s += '\n.brand-logo{width:42px;height:42px;object-fit:contain;border-radius:8px;flex:none}\n'
+          p.write_text(s)
+          PY
+      - name: Commit and push photo updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/qatarac lib/business.ts app/page.tsx components/SiteChrome.tsx app/globals.css
+          git commit -m "Match Qatar AC photos to their descriptions" || exit 0
+          git push
