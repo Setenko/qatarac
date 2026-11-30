@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Home"},{"path":"/about","title":"About Us"},{"path":"/services","title":"Our Services"},{"path":"/services/:slug","title":"AC Service"},{"path":"/contact","title":"Contact Us"},{"path":"/faq","title":"Frequently Asked Questions"},{"path":"/book-service","title":"Request a Service"},{"path":"/admin","title":"Demo Admin Dashboard"}]}

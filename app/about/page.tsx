@@ -1,0 +1,11 @@
+import type { Metadata } from 'next';
+import { ArrowRight, Clock3, MapPin, Snowflake, Wrench } from 'lucide-react';
+import Link from 'next/link';
+import { BUSINESS } from '@/lib/business';
+import { ContactActions } from '@/components/SiteChrome';
+
+export const metadata: Metadata = { title: 'About Us', description: 'Learn about Qatar A/C Repair Service and its 24/7 air-conditioning services for residential and commercial customers across Qatar.' };
+
+export default function AboutPage() {
+  return <><section className="page-hero"><div className="container"><span className="eyebrow">About the company</span><h1>Professional Air Conditioning Services Across Qatar</h1><p>Practical AC help for homes and businesses, available around the clock.</p></div></section><section className="section about-section"><div className="container about-layout"><div className="about-photo" role="img" aria-label="HVAC technician servicing a wall-mounted air-conditioning system"/><div className="about-copy"><span className="eyebrow">Qatar A/C Repair Service</span><h2>Keeping Qatar Cool, 24 Hours a Day.</h2><p>Qatar A/C Repair Service provides air-conditioning repair, cleaning, maintenance, and component replacement services for residential and commercial customers across Qatar. We work with split, window, and duct AC systems, offering customer support 24 hours a day, 7 days a week.</p><p>For a service enquiry, tell us about your system and the issue you are experiencing. The team can follow up to discuss and arrange a visit.</p><ContactActions /></div></div></section><section className="section about-facts"><div className="container facts-row"><div><Clock3/><strong>{BUSINESS.hours}</strong><span>Contact available anytime</span></div><div><MapPin/><strong>{BUSINESS.coverage}</strong><span>Residential &amp; commercial</span></div><div><Snowflake/><strong>Split · Window · Duct</strong><span>Multiple AC system types</span></div><div><Wrench/><strong>Repair · Cleaning · Maintenance</strong><span>AC service enquiries</span></div></div></section><section className="section"><div className="container about-link"><div><span className="eyebrow">Ready to request service?</span><h2>Tell us what your AC needs.</h2></div><Link className="button button-primary" href="/book-service">Request a service <ArrowRight size={17}/></Link></div></section></>;
+}
