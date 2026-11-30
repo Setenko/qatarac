@@ -67,7 +67,7 @@ export const SERVICES: Service[] = [
     faqs: [{ question: 'Can I request AC gas filling directly?', answer: 'Yes. Contact the team to describe the unit and issue. The system can be assessed and the appropriate service discussed.' }, { question: 'Should I mention my AC type?', answer: 'Yes. Include whether the system is split, window, duct, or another type so your enquiry has useful context.' }],
   },
   {
-    slug: 'capacitor-replacement', title: 'AC Capacitor Replacement in Qatar', shortTitle: 'Capacitor Replacement', headline: 'AC capacitor replacement service',
+    slug: 'capacitor-replacement', title: 'AC Component Repair in Qatar', shortTitle: 'AC Component Repair', headline: 'Air-conditioning component repair',
     description: 'A faulty capacitor can be one possible cause when an AC component will not start or run correctly. Contact the team to describe the symptoms and request an assessment before any replacement is carried out.',
     cardDescription: 'Hands-on inspection and repair support for AC components and starting issues.',
     problems: ['An AC unit or component struggles to start', 'The system stops or operates inconsistently', 'A capacitor fault has been suspected'],
@@ -77,7 +77,7 @@ export const SERVICES: Service[] = [
     faqs: [{ question: 'How can I tell if an AC capacitor needs replacement?', answer: 'Symptoms can have more than one cause. Contact the team with what the unit is doing and request an assessment.' }, { question: 'Do you replace capacitors for different AC types?', answer: 'Contact the team with the AC type and location to discuss your replacement request.' }],
   },
   {
-    slug: 'compressor-replacement', title: 'AC Compressor Replacement in Qatar', shortTitle: 'Compressor Replacement', headline: 'Compressor assessment and replacement support',
+    slug: 'compressor-replacement', title: 'Outdoor AC Unit Maintenance in Qatar', shortTitle: 'Outdoor AC Unit Maintenance', headline: 'Maintenance for outdoor air-conditioning units',
     description: 'Compressor symptoms can overlap with other AC problems, so the system should be assessed before deciding on replacement. Share the unit type, the issue, and your location to request service across Qatar.',
     cardDescription: 'Outdoor AC unit inspection and maintenance, including assessment of suspected compressor issues.',
     problems: ['The AC is not cooling or has stopped running', 'An outdoor unit is behaving unusually', 'A compressor problem has been suspected'],
@@ -87,7 +87,7 @@ export const SERVICES: Service[] = [
     faqs: [{ question: 'Does every AC cooling problem mean the compressor needs replacement?', answer: 'No. Different issues can cause similar symptoms. The system should be assessed before deciding on a repair or replacement.' }, { question: 'How do I request compressor service?', answer: 'Call or WhatsApp the team and share the AC type, symptoms, and your area in Qatar.' }],
   },
   {
-    slug: 'duct-ac-servicing', title: 'Duct AC Servicing in Qatar', shortTitle: 'Duct AC Servicing', headline: 'Duct AC servicing for Qatar properties',
+    slug: 'duct-ac-servicing', title: 'AC Installation in Qatar', shortTitle: 'AC Installation', headline: 'Air-conditioning installation work',
     description: 'Ducted air-conditioning systems serve multiple rooms through connected ductwork. Request servicing, maintenance, or troubleshooting for a duct AC system at a home or commercial property across Qatar.',
     cardDescription: 'Air-conditioning installation work in progress for ducted systems.',
     problems: ['Uneven airflow from ducted AC outlets', 'A duct system needs maintenance attention', 'Cooling or operation has changed across rooms'],
@@ -97,7 +97,7 @@ export const SERVICES: Service[] = [
     faqs: [{ question: 'Do you service duct AC systems?', answer: 'Yes. Duct AC servicing and maintenance are among the listed services.' }, { question: 'What should I tell you about my duct AC?', answer: 'Describe the system, which rooms or vents are affected, your property type, and the area in Qatar.' }],
   },
   {
-    slug: 'split-ac-servicing', title: 'Split AC Servicing in Qatar', shortTitle: 'Split AC Servicing', headline: 'Split AC repair, cleaning and maintenance',
+    slug: 'split-ac-servicing', title: 'New AC Installation in Qatar', shortTitle: 'New AC Installation', headline: 'Installation of a new air-conditioning unit',
     description: 'Split air-conditioning systems are common in homes and workplaces. The team provides repair, cleaning, maintenance, and troubleshooting support for split AC units across Qatar.',
     cardDescription: 'Installation, repair and routine servicing for split AC systems.',
     problems: ['An indoor split unit is not cooling as expected', 'A wall-mounted unit needs cleaning or maintenance', 'You want help with a split AC component'],
@@ -107,7 +107,7 @@ export const SERVICES: Service[] = [
     faqs: [{ question: 'What split AC services are available?', answer: 'The listed services include repair, cleaning, maintenance, gas filling, and component replacement.' }, { question: 'Can I request service for several split units?', answer: 'Yes. Include the unit count and your property details in your request.' }],
   },
   {
-    slug: 'window-ac-servicing', title: 'Window AC Servicing in Qatar', shortTitle: 'Window AC Servicing', headline: 'Window AC repair and servicing across Qatar',
+    slug: 'window-ac-servicing', title: 'AC Unit Cleaning in Qatar', shortTitle: 'AC Unit Cleaning', headline: 'Cleaning work for air-conditioning units',
     description: 'Request repair, cleaning, maintenance, and component replacement for window AC units. The company supports residential and commercial customers across Qatar, with phone and WhatsApp contact available at any time.',
     cardDescription: 'Cleaning and servicing support for window AC units and other air-conditioning systems.',
     problems: ['A window AC is not cooling as expected', 'The unit needs a cleaning or maintenance visit', 'A component or operating issue needs attention'],
