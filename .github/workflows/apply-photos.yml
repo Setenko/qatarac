@@ -1,78 +1,21 @@
-# Workflow installed and ready to apply the Photos.zip assets.
-name: Apply uploaded website photos
-
+name: Inspect updated photo archive
 on:
   push:
     branches: [main]
     paths:
-      - Photos.zip
+      - Photos updated.zip
       - .github/workflows/apply-photos.yml
-  workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
 jobs:
-  apply-photos:
+  inspect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract and wire photos into the website
-        shell: bash
+      - name: List archive filenames
         run: |
           set -euo pipefail
-          curl -L --fail --silent --show-error https://raw.githubusercontent.com/Setenko/qatarac/main/Photos.zip -o /tmp/Photos.zip
-          mkdir -p public/images/qatarac
-          unzip -o /tmp/Photos.zip 'Photos/*' -d /tmp/qatarac-photos >/dev/null
-          cp '/tmp/qatarac-photos/Photos/Logo.jpeg' public/images/qatarac/logo.jpeg
-          cp '/tmp/qatarac-photos/Photos/Main photo.jpg' public/images/qatarac/main-photo.jpg
-          cp '/tmp/qatarac-photos/Photos/Main work photo.jpg' public/images/qatarac/main-work-photo.jpg
-          for n in 1 2 3 4; do cp "/tmp/qatarac-photos/Photos/Stock photo $n.jpg" "public/images/qatarac/stock-$n.jpg"; done
-          for n in 1 2 4 5 6 7 8 9 10; do cp "/tmp/qatarac-photos/Photos/work photo $n.jpg" "public/images/qatarac/work-$n.jpg"; done
-          cp '/tmp/qatarac-photos/Photos/work photo3.jpg' public/images/qatarac/work-3.jpg
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          p = Path('lib/business.ts')
-          s = p.read_text()
-          # Service images follow the service descriptions in order; use the named work shots.
-          images = [
-              '/images/qatarac/main-work-photo.jpg',
-              '/images/qatarac/work-1.jpg',
-              '/images/qatarac/work-2.jpg',
-              '/images/qatarac/work-3.jpg',
-              '/images/qatarac/work-4.jpg',
-              '/images/qatarac/work-5.jpg',
-              '/images/qatarac/work-6.jpg',
-              '/images/qatarac/work-7.jpg',
-              '/images/qatarac/work-8.jpg',
-              '/images/qatarac/work-9.jpg',
-              '/images/qatarac/work-10.jpg',
-          ]
-          i = 0
-          def replace_image(m):
-              global i
-              value = images[min(i, len(images)-1)]
-              i += 1
-              return "image: '" + value + "'"
-          s = re.sub(r"image: '[^']+'", replace_image, s)
-          p.write_text(s)
-          p = Path('app/page.tsx')
-          s = p.read_text().replace("url('/manus-storage/public/async-images/kvkXDauGFwx1nuHAf1wCkw/image-1.webp')", "url('/images/qatarac/main-photo.jpg')")
-          p.write_text(s)
-          p = Path('components/SiteChrome.tsx')
-          s = p.read_text().replace('<span className="brand-icon"><AirVent size={24} strokeWidth={2.2} /></span>', '<img className="brand-logo" src="/images/qatarac/logo.jpeg" alt="" />')
-          p.write_text(s)
-          p = Path('app/globals.css')
-          s = p.read_text()
-          if '.brand-logo' not in s:
-              s += '\n.brand-logo{width:42px;height:42px;object-fit:contain;border-radius:8px;flex:none}\n'
-          p.write_text(s)
-          PY
-      - name: Commit photo integration
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/qatarac lib/business.ts app/page.tsx components/SiteChrome.tsx app/globals.css
-          git commit -m "Add supplied Qatar AC photos throughout the website" || exit 0
-          git push
+          curl -L --fail --silent --show-error 'https://raw.githubusercontent.com/Setenko/qatarac/main/Photos%20updated.zip' -o /tmp/photos.zip
+          unzip -Z1 /tmp/photos.zip | tee /tmp/files.txt
+          echo '--- ARCHIVE FILENAMES ---'
+          cat /tmp/files.txt
