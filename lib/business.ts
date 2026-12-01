@@ -33,7 +33,7 @@ export const SERVICES: Service[] = [
     problems: ['AC is not cooling as expected', 'The unit will not start or stops unexpectedly', 'Unusual noises or water around an indoor unit'],
     includes: ['Discussing the reported symptoms', 'Inspecting the relevant AC system components', 'Explaining the service work needed before proceeding'],
     benefits: ['A clear way to request help at any hour', 'Support for split, window and duct AC systems', 'Residential and commercial service coverage across Qatar'],
-    image: '/images/qatarac/fixing-ac-photo.jpg', imageAlt: 'Air-conditioning repair work in progress', whatsappMessage: 'Hello, I need AC repair service. Please contact me.',
+    image: '/images/qatarac/fixing-ac-photo.jpg', imageAlt: 'Technician inspecting electrical components of an outdoor AC unit', whatsappMessage: 'Hello, I need AC repair service. Please contact me.',
     faqs: [{ question: 'What should I include in an AC repair request?', answer: 'Share the AC type, what the unit is doing, your area in Qatar, and how best to reach you. The team will respond to arrange service.' }, { question: 'Can I request AC repair at any time?', answer: 'The service is available 24 hours a day, 7 days a week. Contact the team by phone or WhatsApp.' }],
   },
   {
@@ -43,7 +43,7 @@ export const SERVICES: Service[] = [
     problems: ['Visible dust on filters or vents', 'Reduced airflow from an indoor unit', 'A unit that needs routine cleaning attention'],
     includes: ['Reviewing the AC type and cleaning request', 'Cleaning service for the relevant system components', 'Discussing any other issues noticed during the visit'],
     benefits: ['Support for residential and commercial units', 'Service for split, window and duct AC systems', 'A simple phone or WhatsApp enquiry'],
-    image: '/images/qatarac/ac-cleaning-photo.jpg', imageAlt: 'Air-conditioning unit cleaning in progress', whatsappMessage: 'Hello, I would like to book AC cleaning service.',
+    image: '/images/qatarac/ac-cleaning-photo.jpg', imageAlt: 'Technician washing a wall-mounted split AC unit', whatsappMessage: 'Hello, I would like to book AC cleaning service.',
     faqs: [{ question: 'Can I request cleaning for several AC units?', answer: 'Yes. Include the number of units and AC types in your enquiry so the team can discuss the request.' }, { question: 'Do you clean split and window ACs?', answer: 'The company services split and window systems. Contact the team with the unit type and area to request cleaning.' }],
   },
   {
@@ -53,7 +53,7 @@ export const SERVICES: Service[] = [
     problems: ['An AC system is due for a service check', 'Cooling or airflow has changed over time', 'You want to discuss ongoing care for several units'],
     includes: ['Discussing the AC system and maintenance request', 'Checking relevant system components', 'Explaining any recommended follow-up work'],
     benefits: ['Service for multiple AC system types', 'Available to residential and commercial customers', 'Contact support available 24/7'],
-    image: '/images/qatarac/deep-maintenance.jpg', imageAlt: 'Deep maintenance work on an air-conditioning system', whatsappMessage: 'Hello, I need AC maintenance service. Please contact me.',
+    image: '/images/qatarac/deep-maintenance.jpg', imageAlt: 'Technician performing maintenance on a wall-mounted AC unit', whatsappMessage: 'Hello, I need AC maintenance service. Please contact me.',
     faqs: [{ question: 'Which AC systems can you maintain?', answer: 'The team services split, window, and duct AC systems across Qatar.' }, { question: 'How do I arrange maintenance?', answer: 'Call or WhatsApp the team, or send a service request with your AC type and preferred appointment details.' }],
   },
   {
@@ -63,7 +63,7 @@ export const SERVICES: Service[] = [
     problems: ['Cooling performance has changed', 'The system may need a refrigerant-related inspection', 'You want to ask about AC gas filling'],
     includes: ['Discussing the reported cooling issue', 'Assessing the system before determining service needs', 'Explaining the relevant service work'],
     benefits: ['A qualified enquiry path without guessing the cause', 'Service for residential and commercial customers', 'Phone and WhatsApp support around the clock'],
-    image: '/images/qatarac/refrigerant-filling.jpg', imageAlt: 'Technician filling an air-conditioning system with refrigerant', whatsappMessage: 'Hello, I need AC gas filling service.',
+    image: '/images/qatarac/refrigerant-filling.jpg', imageAlt: 'Technician servicing outdoor AC units and refrigerant lines', whatsappMessage: 'Hello, I need AC gas filling service.',
     faqs: [{ question: 'Can I request AC gas filling directly?', answer: 'Yes. Contact the team to describe the unit and issue. The system can be assessed and the appropriate service discussed.' }, { question: 'Should I mention my AC type?', answer: 'Yes. Include whether the system is split, window, duct, or another type so your enquiry has useful context.' }],
   },
   {
@@ -73,7 +73,7 @@ export const SERVICES: Service[] = [
     problems: ['An AC unit or component struggles to start', 'The system stops or operates inconsistently', 'A capacitor fault has been suspected'],
     includes: ['Discussing the symptoms and AC system type', 'Assessing the relevant component', 'Explaining whether capacitor replacement is appropriate'],
     benefits: ['Component-specific service enquiry', 'Support for residential and commercial systems', 'Qatar-wide coverage and 24/7 contact'],
-    image: '/images/qatarac/ac-fixing.jpg', imageAlt: 'Technician carrying out air-conditioning component repair', whatsappMessage: 'Hello, I need help with AC capacitor replacement. Please contact me.',
+    image: '/images/qatarac/ac-fixing.jpg', imageAlt: 'Technician repairing a wall-mounted air-conditioning unit', whatsappMessage: 'Hello, I need help with AC capacitor replacement. Please contact me.',
     faqs: [{ question: 'How can I tell if an AC capacitor needs replacement?', answer: 'Symptoms can have more than one cause. Contact the team with what the unit is doing and request an assessment.' }, { question: 'Do you replace capacitors for different AC types?', answer: 'Contact the team with the AC type and location to discuss your replacement request.' }],
   },
   {
@@ -83,7 +83,7 @@ export const SERVICES: Service[] = [
     problems: ['The AC is not cooling or has stopped running', 'An outdoor unit is behaving unusually', 'A compressor problem has been suspected'],
     includes: ['Reviewing the AC system and reported symptoms', 'Assessing the compressor and related components', 'Discussing the appropriate service options'],
     benefits: ['Assessment before component replacement', 'Support for homes and commercial premises', 'Contact the company 24 hours a day, 7 days a week'],
-    image: '/images/qatarac/ac-block-maintenance.jpg', imageAlt: 'Maintenance work on an air-conditioning outdoor unit', whatsappMessage: 'Hello, I need assistance with my AC compressor.',
+    image: '/images/qatarac/ac-block-maintenance.jpg', imageAlt: 'Technician working on an outdoor AC compressor unit', whatsappMessage: 'Hello, I need assistance with my AC compressor.',
     faqs: [{ question: 'Does every AC cooling problem mean the compressor needs replacement?', answer: 'No. Different issues can cause similar symptoms. The system should be assessed before deciding on a repair or replacement.' }, { question: 'How do I request compressor service?', answer: 'Call or WhatsApp the team and share the AC type, symptoms, and your area in Qatar.' }],
   },
   {
@@ -93,7 +93,7 @@ export const SERVICES: Service[] = [
     problems: ['Uneven airflow from ducted AC outlets', 'A duct system needs maintenance attention', 'Cooling or operation has changed across rooms'],
     includes: ['Reviewing the system and areas of concern', 'Servicing relevant AC and duct components', 'Discussing any troubleshooting or follow-up needs'],
     benefits: ['Duct AC support for residential and commercial settings', 'Coverage across Qatar', '24/7 phone and WhatsApp enquiries'],
-    image: '/images/qatarac/ac-installation-detail.jpg', imageAlt: 'Air-conditioning installation and servicing work', whatsappMessage: 'Hello, I need duct AC servicing. Please contact me.',
+    image: '/images/qatarac/ac-installation-detail.jpg', imageAlt: 'Technician installing an outdoor air-conditioning unit', whatsappMessage: 'Hello, I need duct AC servicing. Please contact me.',
     faqs: [{ question: 'Do you service duct AC systems?', answer: 'Yes. Duct AC servicing and maintenance are among the listed services.' }, { question: 'What should I tell you about my duct AC?', answer: 'Describe the system, which rooms or vents are affected, your property type, and the area in Qatar.' }],
   },
   {
@@ -103,7 +103,7 @@ export const SERVICES: Service[] = [
     problems: ['An indoor split unit is not cooling as expected', 'A wall-mounted unit needs cleaning or maintenance', 'You want help with a split AC component'],
     includes: ['Discussing your split AC concern', 'Inspecting relevant indoor and outdoor unit components', 'Providing the requested repair, cleaning or maintenance service'],
     benefits: ['One point of contact for common split AC services', 'Residential and commercial support', 'Service available 24/7 across Qatar'],
-    image: '/images/qatarac/ac-installation-photo.jpg', imageAlt: 'New split air-conditioning unit being installed', whatsappMessage: 'Hello, I need split AC servicing. Please contact me.',
+    image: '/images/qatarac/ac-installation-photo.jpg', imageAlt: 'Technician installing an outdoor AC unit on a rooftop', whatsappMessage: 'Hello, I need split AC servicing. Please contact me.',
     faqs: [{ question: 'What split AC services are available?', answer: 'The listed services include repair, cleaning, maintenance, gas filling, and component replacement.' }, { question: 'Can I request service for several split units?', answer: 'Yes. Include the unit count and your property details in your request.' }],
   },
   {
@@ -113,7 +113,7 @@ export const SERVICES: Service[] = [
     problems: ['A window AC is not cooling as expected', 'The unit needs a cleaning or maintenance visit', 'A component or operating issue needs attention'],
     includes: ['Reviewing the window AC symptoms', 'Assessing relevant unit components', 'Discussing the requested repair, cleaning or maintenance'],
     benefits: ['Support for window AC units across Qatar', 'Residential and commercial enquiries welcome', '24/7 contact by call or WhatsApp'],
-    image: '/images/qatarac/ac-cleaning-detail.jpg', imageAlt: 'Air-conditioning cleaning work in progress', whatsappMessage: 'Hello, I need window AC servicing. Please contact me.',
+    image: '/images/qatarac/ac-cleaning-detail.jpg', imageAlt: 'Technician cleaning an AC indoor unit with a wash bag', whatsappMessage: 'Hello, I need window AC servicing. Please contact me.',
     faqs: [{ question: 'Do you repair window AC units?', answer: 'Yes. Window AC servicing, repair, cleaning, maintenance and component replacement are offered.' }, { question: 'How do I request a window AC visit?', answer: 'Call, WhatsApp or use the service request form. Include your area and a description of the issue.' }],
   },
 ];
