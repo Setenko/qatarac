@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import './globals.css';
 import { Footer, FloatingActions, Header } from '@/components/SiteChrome';
 import { BUSINESS } from '@/lib/business';
@@ -22,6 +23,8 @@ const localBusinessSchema = {
   serviceType: ['AC Repair', 'AC Cleaning', 'AC Maintenance', 'AC Gas Filling', 'Capacitor Replacement', 'Compressor Replacement', 'AC Duct Servicing', 'Split AC Servicing', 'Window AC Servicing'],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ar" dir="rtl"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema).replace(/</g, '\\u003c') }} /><Header /><main>{children}</main><Footer /><FloatingActions /></body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const savedLocale = (await cookies()).get('googtrans')?.value;
+  const language = savedLocale?.endsWith('/en') ? 'en' : 'ar';
+  return <html lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema).replace(/</g, '\\u003c') }} /><Header /><main>{children}</main><Footer /><FloatingActions /></body></html>;
 }
