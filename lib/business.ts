@@ -93,7 +93,7 @@ export const SERVICES: Service[] = [
     problems: ['Uneven airflow from ducted AC outlets', 'A duct system needs maintenance attention', 'Cooling or operation has changed across rooms'],
     includes: ['Reviewing the system and areas of concern', 'Servicing relevant AC and duct components', 'Discussing any troubleshooting or follow-up needs'],
     benefits: ['Duct AC support for residential and commercial settings', 'Coverage across Qatar', '24/7 phone and WhatsApp enquiries'],
-    image: '/images/qatarac/ac-installation-detail.jpg', imageAlt: 'Technician installing an outdoor air-conditioning unit', whatsappMessage: 'Hello, I need duct AC servicing. Please contact me.',
+    image: '/images/qatarac/ac-installation-photo.jpg', imageAlt: 'Technician installing an outdoor AC unit on a rooftop', whatsappMessage: 'Hello, I need duct AC servicing. Please contact me.',
     faqs: [{ question: 'Do you service duct AC systems?', answer: 'Yes. Duct AC servicing and maintenance are among the listed services.' }, { question: 'What should I tell you about my duct AC?', answer: 'Describe the system, which rooms or vents are affected, your property type, and the area in Qatar.' }],
   },
   {
@@ -103,7 +103,7 @@ export const SERVICES: Service[] = [
     problems: ['An indoor split unit is not cooling as expected', 'A wall-mounted unit needs cleaning or maintenance', 'You want help with a split AC component'],
     includes: ['Discussing your split AC concern', 'Inspecting relevant indoor and outdoor unit components', 'Providing the requested repair, cleaning or maintenance service'],
     benefits: ['One point of contact for common split AC services', 'Residential and commercial support', 'Service available 24/7 across Qatar'],
-    image: '/images/qatarac/ac-installation-photo.jpg', imageAlt: 'Technician installing an outdoor AC unit on a rooftop', whatsappMessage: 'Hello, I need split AC servicing. Please contact me.',
+    image: '/images/qatarac/ac-installation-detail.jpg', imageAlt: 'Technician installing an outdoor air-conditioning unit', whatsappMessage: 'Hello, I need split AC servicing. Please contact me.',
     faqs: [{ question: 'What split AC services are available?', answer: 'The listed services include repair, cleaning, maintenance, gas filling, and component replacement.' }, { question: 'Can I request service for several split units?', answer: 'Yes. Include the unit count and your property details in your request.' }],
   },
   {
