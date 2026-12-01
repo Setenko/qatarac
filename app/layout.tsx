@@ -24,7 +24,7 @@ const localBusinessSchema = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const savedLocale = (await cookies()).get('googtrans')?.value;
-  const language = savedLocale?.endsWith('/en') ? 'en' : 'ar';
+  const savedLocale = (await cookies()).get('qatarac_locale')?.value;
+  const language = savedLocale === 'en' ? 'en' : 'ar';
   return <html lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema).replace(/</g, '\\u003c') }} /><Header /><main>{children}</main><Footer /><FloatingActions /></body></html>;
 }
