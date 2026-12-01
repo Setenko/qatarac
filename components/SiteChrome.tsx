@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AirVent, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { BUSINESS, generalWhatsappMessage, whatsappUrl } from '@/lib/business';
 
@@ -13,9 +13,26 @@ export function AnnouncementBar() {
   return <div className="announcement"><span className="status-dot" /> <span>24/7 AC Repair Service Across Qatar — Call Us Anytime!</span><a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a></div>;
 }
 
+declare global { interface Window { google?: { translate?: { TranslateElement: new (options: Record<string, unknown>, elementId: string) => unknown } }; googleTranslateElementInit?: () => void } }
+
+export function LanguageSwitcher() {
+  useEffect(() => {
+    const saved = localStorage.getItem('qatarac-language') || 'ar';
+    document.cookie = `googtrans=/en/${saved};path=/;max-age=31536000;SameSite=Lax`;
+    window.googleTranslateElementInit = () => {
+      if (window.google?.translate?.TranslateElement) new window.google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'ar,en', autoDisplay: false }, 'google_translate_element');
+      const select = document.querySelector<HTMLSelectElement>('.goog-te-combo');
+      if (select && saved !== 'en') { select.value = saved; select.dispatchEvent(new Event('change')); }
+    };
+    if (!document.querySelector('script[data-google-translate]')) { const script = document.createElement('script'); script.dataset.googleTranslate = 'true'; script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; script.async = true; document.head.appendChild(script); }
+    else window.googleTranslateElementInit();
+  }, []);
+  return <div className="language-switcher" aria-label="Language"><span>اللغة / Language</span><div id="google_translate_element"/><select aria-label="Choose language" defaultValue="ar" onChange={(event) => { const lang = event.target.value; localStorage.setItem('qatarac-language', lang); document.cookie = `googtrans=/en/${lang};path=/;max-age=31536000;SameSite=Lax`; location.reload(); }}><option value="ar">العربية</option><option value="en">English</option></select></div>;
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
-  return <><AnnouncementBar /><header className="site-header"><div className="container nav-inner"><BrandMark /><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation' : 'Open navigation'}>{open ? <X /> : <Menu />}</button><nav className={`main-nav ${open ? 'nav-open' : ''}`} aria-label="Main navigation"><Link onClick={() => setOpen(false)} href="/">Home</Link><Link onClick={() => setOpen(false)} href="/about">About Us</Link><Link onClick={() => setOpen(false)} href="/services">Our Services</Link><Link onClick={() => setOpen(false)} href="/services/ac-repair">AC Repair</Link><Link onClick={() => setOpen(false)} href="/services/ac-maintenance">AC Maintenance</Link><Link onClick={() => setOpen(false)} href="/contact">Contact Us</Link><Link onClick={() => setOpen(false)} className="button button-primary nav-cta" href="/book-service">Book a Service <ArrowUpRight size={16} /></Link></nav></div></header></>;
+  return <><AnnouncementBar /><header className="site-header"><div className="container nav-inner"><BrandMark /><LanguageSwitcher /><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation' : 'Open navigation'}>{open ? <X /> : <Menu />}</button><nav className={`main-nav ${open ? 'nav-open' : ''}`} aria-label="Main navigation"><Link onClick={() => setOpen(false)} href="/">Home</Link><Link onClick={() => setOpen(false)} href="/about">About Us</Link><Link onClick={() => setOpen(false)} href="/services">Our Services</Link><Link onClick={() => setOpen(false)} href="/services/ac-repair">AC Repair</Link><Link onClick={() => setOpen(false)} href="/services/ac-maintenance">AC Maintenance</Link><Link onClick={() => setOpen(false)} href="/contact">Contact Us</Link><Link onClick={() => setOpen(false)} className="button button-primary nav-cta" href="/book-service">Book a Service <ArrowUpRight size={16} /></Link></nav></div></header></>;
 }
 
 export function Footer() {
